@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>Student Information System</title>
+    <title>Employee Login System</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -65,72 +65,117 @@
         .delete-btn:hover {
             background-color: darkred;
         }
+
+        .login-box {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #e6f2ff;
+            border-radius: 5px;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
     </style>
 </head>
 
 <body>
 
     <div class="container">
-        <h2>Student Information</h2>
+        <h2>Employee Login & Management</h2>
 
-        <input type="text" id="name" placeholder="Enter Name">
-        <input type="number" id="age" placeholder="Enter Age">
-        <input type="text" id="course" placeholder="Enter Course">
+        <!-- Login Section -->
+        <div class="login-box">
+            <input type="text" id="loginId" placeholder="Employee ID">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p id="loginMessage"></p>
+        </div>
 
-        <button onclick="addStudent()">Add Student</button>
+        <!-- Employee Add Section -->
+        <input type="text" id="empId" placeholder="Enter Employee ID">
+        <input type="text" id="empName" placeholder="Enter Employee Name">
+        <input type="text" id="department" placeholder="Enter Department">
+
+        <button onclick="addEmployee()">Add Employee</button>
 
         <table>
             <thead>
                 <tr>
+                    <th>Employee ID</th>
                     <th>Name</th>
-                    <th>Age</th>
-                    <th>Course</th>
+                    <th>Department</th>
                     <th>Action</th>
                 </tr>
             </thead>
-            <tbody id="studentTable"></tbody>
+            <tbody id="employeeTable"></tbody>
         </table>
     </div>
 
     <script>
-        let students = [];
+        let employees = [
+            { id: "EMP101", name: "Rajesh", department: "IT", password: "1234" }
+        ];
 
-        function addStudent() {
-            let name = document.getElementById("name").value;
-            let age = document.getElementById("age").value;
-            let course = document.getElementById("course").value;
+        function login() {
+            let id = document.getElementById("loginId").value;
+            let password = document.getElementById("loginPassword").value;
+            let message = document.getElementById("loginMessage");
 
-            if (name === "" || age === "" || course === "") {
+            let found = employees.find(emp => emp.id === id && emp.password === password);
+
+            if (found) {
+                message.className = "success";
+                message.innerText = "Login Successful!";
+            } else {
+                message.className = "error";
+                message.innerText = "Invalid ID or Password!";
+            }
+        }
+
+        function addEmployee() {
+            let id = document.getElementById("empId").value;
+            let name = document.getElementById("empName").value;
+            let department = document.getElementById("department").value;
+
+            if (id === "" || name === "" || department === "") {
                 alert("Please fill all fields");
                 return;
             }
 
-            let student = {
+            let employee = {
+                id: id,
                 name: name,
-                age: age,
-                course: course
+                department: department,
+                password: "1234" // default password
             };
 
-            students.push(student);
-            displayStudents();
+            employees.push(employee);
+            displayEmployees();
 
-            document.getElementById("name").value = "";
-            document.getElementById("age").value = "";
-            document.getElementById("course").value = "";
+            document.getElementById("empId").value = "";
+            document.getElementById("empName").value = "";
+            document.getElementById("department").value = "";
         }
 
-        function displayStudents() {
-            let table = document.getElementById("studentTable");
+        function displayEmployees() {
+            let table = document.getElementById("employeeTable");
             table.innerHTML = "";
 
-            students.forEach((student, index) => {
+            employees.forEach((emp, index) => {
                 table.innerHTML += `
                 <tr>
-                    <td>${student.name}</td>
-                    <td>${student.age}</td>
-                    <td>${student.course}</td>
+                    <td>${emp.id}</td>
+                    <td>${emp.name}</td>
+                    <td>${emp.department}</td>
                     <td>
-                        <button class="delete-btn" onclick="deleteStudent(${index})">
+                        <button class="delete-btn" onclick="deleteEmployee(${index})">
                             Delete
                         </button>
                     </td>
@@ -139,10 +184,12 @@
             });
         }
 
-        function deleteStudent(index) {
-            students.splice(index, 1);
-            displayStudents();
+        function deleteEmployee(index) {
+            employees.splice(index, 1);
+            displayEmployees();
         }
+
+        displayEmployees();
     </script>
 
 </body>
